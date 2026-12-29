@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fishing gear at fair prices | Reel DLZ</title>
+  <meta name="description" content="Ask Reel DLZ for a price on rods, reels, lures, line and tackle.">
+  <meta name="theme-color" content="#1f2165">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/img/logo-160.webp" alt="" width="56" height="56">Reel DLZ</a>
+    <nav aria-label="Shop"><a href="gear.html" aria-current="page">Gear</a><a href="clothing.html">Clothing</a></nav>
+    <button type="button" class="button bag">Order <span>0</span></button>
+  </header>
+  <main id="main">
+    <div class="intro"><div class="wrap"><h1>Gear</h1><p>Quality fishing gear for less. Tell us what you're after and we'll come back with a price.</p></div></div>
+    <section class="band" id="stock" hidden>
+      <div class="wrap"><h2>In stock now</h2><ul class="grid"></ul></div>
+    </section>
+    <section class="band">
+      <div class="wrap split">
+        <div>
+          <h2>Request a price</h2>
+          <form id="gear-form">
+            <div class="field"><label for="g-type">What do you need?</label>
+              <select id="g-type" name="Type"><option>Rod</option><option>Reel</option><option>Rod and reel combo</option><option>Lures</option><option>Line and leader</option><option>Hooks and terminal tackle</option><option>Something else</option></select></div>
+            <div class="field"><label for="g-item">Brand, model and size</label><textarea id="g-item" name="Item" required></textarea></div>
+            <div class="field"><label for="g-name">Name</label><input id="g-name" name="Name" autocomplete="name" required></div>
+            <div class="field"><label for="g-contact">Phone or email</label><input id="g-contact" name="Contact" required></div>
+            <button class="button lime">Send request</button>
+            <p class="status" role="status"></p><div></div>
+          </form>
+        </div>
+        <img src="assets/img/fishusa-pier.webp" alt="Angler holding a spinning rod on a pier at dusk" width="1100" height="1363">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img src="assets/img/logo-160.webp" alt="Reel DLZ logo" width="96" height="96" loading="lazy">
+    <p>Reel DLZ<br>Affordable. Quality. Fishing gear.</p>
+    <div class="contact"></div>
+  </footer>
+</body>
+</html>
