@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/gear.html", "destination": "/", "permanent": false },
+    { "source": "/clothing.html", "destination": "/", "permanent": false }
+  ]
+}
