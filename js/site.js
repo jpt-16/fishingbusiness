@@ -7,7 +7,6 @@
     return node;
   };
   const slug = (name) => name.toLowerCase().replace(/ /g, "-");
-  const priceText = (n) => (typeof n === "number" ? "$" + n.toFixed(2) : "Price on request");
 
   /* catalog */
   const lifestyle = {
@@ -50,104 +49,50 @@
   ];
   const products = [...shirts, ...shorts];
 
-  /* order list, kept in this browser */
-  const KEY = "reeldlz-order";
-  let items = [];
-  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
-  const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* storage blocked: list lasts for this page */ }
-    renderOrder();
-  };
-
-  /* sending */
-  async function send(subject, fields, status, button) {
-    const text = [subject, ...Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
-    const box = status.nextElementSibling;
-    box.replaceChildren();
-    if (shop.orderEmail) {
+  /* drop list signup */
+  let count = 0;
+  function signupForm() {
+    const id = `signup-${++count}`;
+    const form = el("form", { className: "signup" });
+    form.innerHTML = `
+      <label for="${id}">Email</label>
+      <div class="signup-row">
+        <input id="${id}" name="email" type="email" autocomplete="email" required>
+        <button class="button lime">Notify me</button>
+      </div>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="status" role="status"></p>`;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = $(".status", form);
+      const button = $("button", form);
+      if (!shop.signupEmail) {
+        status.textContent = "Signups aren't open yet, so your email wasn't saved. Please check back soon.";
+        return;
+      }
       button.disabled = true;
-      status.textContent = "Sending…";
+      status.textContent = "Signing you up…";
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(shop.orderEmail)}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(shop.signupEmail)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: subject, ...fields }),
+          body: JSON.stringify({ _subject: "New Reel DLZ drop signup", ...Object.fromEntries(new FormData(form)) }),
         });
         const data = await res.json();
         if (!res.ok || String(data.success) !== "true") throw new Error("not accepted");
-        status.textContent = "Sent. We'll get back to you to confirm price and payment.";
-        return true;
+        form.reset();
+        status.textContent = "You're on the list. We'll email you when it drops.";
       } catch {
-        status.textContent = "That didn't send. Copy the message below and text or email it to us.";
+        status.textContent = "That didn't go through. Check your connection and try again.";
       } finally {
         button.disabled = false;
       }
-    } else {
-      status.textContent = "Online sending isn't switched on yet. Copy this message and send it to Reel DLZ.";
-    }
-    const copy = el("button", { type: "button", className: "button ghost", textContent: "Copy message" });
-    copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Select the text above to copy it"; }
     });
-    box.append(el("div", { className: "output", textContent: text }), copy);
-    if (shop.phone) {
-      box.append(" ", el("a", { className: "button", href: `sms:${shop.phone.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(text)}`, textContent: "Text it to us" }));
-    }
-    return false;
+    return form;
   }
+  document.querySelectorAll("[data-signup]").forEach((slot) => slot.append(signupForm()));
 
-  /* order drawer */
-  const order = el("dialog", { id: "order" });
-  order.setAttribute("aria-labelledby", "order-title");
-  order.innerHTML = `
-    <div class="inner">
-      <header><h2 id="order-title">Your order</h2><form method="dialog"><button class="close">Close</button></form></header>
-      <ul></ul>
-      <p class="empty">Nothing here yet. Pick a shirt or a pair of shorts and add your size.</p>
-      <form class="checkout">
-        <div class="field"><label for="o-name">Name</label><input id="o-name" name="Name" autocomplete="name" required></div>
-        <div class="field"><label for="o-contact">Phone or email</label><input id="o-contact" name="Contact" required></div>
-        <div class="field"><label for="o-note">Note (optional)</label><textarea id="o-note" name="Note"></textarea></div>
-        <p>No payment is taken here. We confirm price and payment with you first.</p>
-        <button class="button lime">Send order</button>
-        <p class="status" role="status"></p><div></div>
-      </form>
-    </div>`;
-  document.body.append(order);
-
-  function renderOrder() {
-    $(".bag span").textContent = items.reduce((n, i) => n + i.qty, 0);
-    $("ul", order).replaceChildren(...items.map((item, index) => {
-      const remove = el("button", { type: "button", className: "remove", textContent: "Remove" });
-      remove.setAttribute("aria-label", `Remove ${item.label}, size ${item.size}`);
-      remove.addEventListener("click", () => { items.splice(index, 1); save(); });
-      return el("li", {},
-        el("img", { src: item.img, alt: "" }),
-        el("span", { textContent: `${item.label}, size ${item.size}, qty ${item.qty}` }),
-        remove);
-    }));
-    $(".empty", order).hidden = items.length > 0;
-    $(".checkout", order).hidden = items.length === 0 && !$(".status", order).textContent;
-  }
-
-  $(".checkout", order).addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const form = event.target;
-    if (!items.length) return;
-    const list = items.map((i) => `${i.qty} x ${i.label}, size ${i.size}`).join("; ");
-    const sent = await send("New Reel DLZ order", { Items: list, ...Object.fromEntries(new FormData(form)) }, $(".status", form), $(".button.lime", form));
-    if (sent) { items = []; form.reset(); save(); }
-  });
-
-  $(".bag").addEventListener("click", () => {
-    $(".status", order).textContent = "";
-    $(".status", order).nextElementSibling.replaceChildren();
-    renderOrder();
-    order.showModal();
-  });
-
-  /* product dialog */
+  /* product preview */
   const dialog = el("dialog", { id: "product" });
   dialog.setAttribute("aria-labelledby", "product-title");
   document.body.append(dialog);
@@ -170,31 +115,12 @@
     const info = el("div", { className: "product-info" });
     info.innerHTML = `
       <button type="button" class="close">Close</button>
-      <h2 id="product-title"></h2><p class="detail"></p><p><strong class="price"></strong></p>
-      <form>
-        <div class="pair">
-          <div class="field"><label for="p-size">Size</label><select id="p-size" name="size" required><option value="">Choose a size</option></select></div>
-          <div class="field"><label for="p-qty">Quantity</label><input id="p-qty" name="qty" type="number" min="1" max="20" value="1" required></div>
-        </div>
-        <button class="button lime">Add to order</button>
-        <p class="status" role="status"></p>
-      </form>`;
+      <h2 id="product-title"></h2><p class="detail"></p>
+      <p><strong>Coming soon. Get an email when it drops.</strong></p>`;
     $("h2", info).textContent = p.name;
     $(".detail", info).textContent = p.detail;
-    $(".price", info).textContent = priceText(shop.prices[p.kind]);
-    $("select", info).append(...shop.sizes.map((s) => el("option", { textContent: s })));
     $(".close", info).addEventListener("click", () => dialog.close());
-    $("form", info).addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(event.target);
-      const size = data.get("size");
-      const qty = Number(data.get("qty"));
-      const found = items.find((i) => i.id === p.id && i.size === size);
-      if (found) found.qty += qty;
-      else items.push({ id: p.id, label: p.label, size, qty, img: p.card });
-      save();
-      $(".status", info).textContent = `Added. Open "Order" at the top to send it.`;
-    });
+    info.append(signupForm());
     dialog.replaceChildren(el("div", { className: "product-body" }, el("div", {}, main, thumbs), info));
     dialog.showModal();
   }
@@ -202,8 +128,7 @@
   const card = (p) => {
     const b = el("button", { type: "button", className: "card" },
       el("img", { src: p.card, alt: "", loading: "lazy" }),
-      el("strong", { textContent: p.name }),
-      el("span", { textContent: priceText(shop.prices[p.kind]) }));
+      el("strong", { textContent: p.name }));
     b.addEventListener("click", () => openProduct(p));
     return el("li", {}, b);
   };
@@ -233,28 +158,7 @@
     show("All");
   }
 
-  const stock = $("#stock");
-  if (stock && shop.gear.length) {
-    stock.hidden = false;
-    $("ul", stock).append(...shop.gear.map((g) => el("li", {},
-      el("div", { className: "card" },
-        ...(g.photo ? [el("img", { src: g.photo, alt: g.name, loading: "lazy" })] : []),
-        el("strong", { textContent: g.name }),
-        el("span", { textContent: [priceText(g.price), g.note].filter(Boolean).join(", ") })))));
-  }
-
-  const gearForm = $("#gear-form");
-  if (gearForm) {
-    gearForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const sent = await send("Reel DLZ gear request", Object.fromEntries(new FormData(gearForm)), $(".status", gearForm), $("button", gearForm));
-      if (sent) gearForm.reset();
-    });
-  }
-
   const contact = $("footer .contact");
   if (shop.phone) contact.append(el("p", {}, el("a", { href: `tel:${shop.phone.replace(/[^\d+]/g, "")}`, textContent: shop.phone })));
   if (shop.instagram) contact.append(el("p", {}, el("a", { href: `https://instagram.com/${encodeURIComponent(shop.instagram)}`, textContent: `@${shop.instagram} on Instagram` })));
-
-  renderOrder();
 })();

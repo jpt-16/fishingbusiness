@@ -6,19 +6,16 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
 ## Settings
 
+The site is a pre-launch page: visitors preview the products and leave their email to hear about the drop. Nothing is sold on it.
+
 Everything the owner changes is in `js/config.js`:
 
-- `orderEmail`: where orders and gear requests go (through formsubmit.co, which emails a one-time activation link on the first submission)
+- `signupEmail`: each signup is emailed here (through formsubmit.co, which sends a one-time activation link first). Signups stay closed while it is empty.
 - `phone`, `instagram`: shown in the footer
-- `prices`: shirt and shorts prices
-- `sizes`: sizes offered
-- `gear`: items in stock, shown at the top of the gear page
+
+The site collects addresses only. The drop announcement is sent from his own email or a mailing tool.
 
 The shorts designs and shirt listings are in `js/site.js`.
-
-## Payments
-
-The site takes no payments. Customers send an order list and the owner confirms price and payment.
 
 ## Photos
 
