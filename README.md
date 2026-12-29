@@ -4,7 +4,15 @@ A one-page "coming soon" site: email and phone signup, first-drop hats and cloth
 
 Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
-Signups are emailed to the address in `js/config.js` through formsubmit.co, which sends a one-time activation link to that address first. The site only collects details; the drop announcement is sent separately.
+## Signups (Resend)
+
+`api/signup.js` saves each signup to Resend contacts, emails the person a confirmation and notifies the owner. Signups stay closed until these are set:
+
+1. A Resend account, with a domain the business owns verified under Domains. Resend will not send to other people without one.
+2. In Vercel, under Settings, Environment Variables: `RESEND_API_KEY`, `RESEND_FROM` (for example `ReelDLZ <hello@thedomain.com>`) and `OWNER_EMAIL`. Then redeploy.
+3. Optional: in Resend, add a contact property named `phone` so numbers are saved on contacts. They are in the owner notice either way.
+
+The drop announcement is sent as a Broadcast from the Resend dashboard. Resend does not send texts.
 
 The four hats in `index.html` are placeholders until there are photos.
 
