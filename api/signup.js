@@ -1,7 +1,7 @@
 // Saves a signup to Resend contacts, emails the person a confirmation and tells the owner.
 // Vercel environment variables:
 //   RESEND_API_KEY  secret key from resend.com
-//   RESEND_FROM     sender on a domain verified in Resend, e.g. "ReelDLZ <hello@example.com>"
+//   RESEND_FROM     sender on a domain verified in Resend, e.g. "ReelDlz <hello@example.com>"
 //   OWNER_EMAIL     where new signup notices go (also the reply-to address)
 
 const resend = (path, body) =>
@@ -13,12 +13,12 @@ const resend = (path, body) =>
 
 const welcome = `You're on the list.
 
-ReelDLZ is coming soon. Born in South Florida. Built by young anglers.
+ReelDlz is coming soon. Born in South Florida. Built by young anglers.
 
 We'll email you when we drop affordable fishing gear and coastal apparel.
 
 Fish different,
-ReelDLZ
+ReelDlz
 
 Didn't sign up, or want off the list? Just reply to this email.`;
 
@@ -57,8 +57,8 @@ module.exports = async (req, res) => {
       }
     };
     const [emailed] = await Promise.all([
-      send({ to: email, subject: "You're on the ReelDLZ list", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
-      OWNER_EMAIL && send({ to: OWNER_EMAIL, subject: "New ReelDLZ signup", text: `Email: ${email}\nPhone: ${phone || "not given"}` }),
+      send({ to: email, subject: "You're on the ReelDlz list", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
+      OWNER_EMAIL && send({ to: OWNER_EMAIL, subject: "New ReelDlz signup", text: `Email: ${email}\nPhone: ${phone || "not given"}` }),
     ]);
     return res.status(200).json({ ok: true, emailed });
   } catch (error) {
