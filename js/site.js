@@ -3,6 +3,13 @@
   const status = form.querySelector(".status");
   const button = form.querySelector("button");
 
+  // Tell screen readers about a bad field at the same moment it is outlined.
+  const mark = (input) => input.setAttribute("aria-invalid", String(input.matches(":user-invalid")));
+  form.addEventListener("focusout", (e) => e.target.matches("input") && mark(e.target));
+  form.addEventListener("input", (e) => e.target.hasAttribute("aria-invalid") && mark(e.target));
+  form.addEventListener("invalid", (e) => e.target.setAttribute("aria-invalid", "true"), true);
+  form.addEventListener("reset", () => form.querySelectorAll("[aria-invalid]").forEach((i) => i.removeAttribute("aria-invalid")));
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     button.disabled = true;

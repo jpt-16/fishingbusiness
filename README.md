@@ -17,3 +17,5 @@ The drop announcement is sent as a Broadcast from the Resend dashboard. Resend d
 The four hats in `index.html` are placeholders until there are photos.
 
 The earlier version with product pages is in the git history.
+
+Legal pages: `privacy.html`, `terms.html`, `accessibility.html`. Update the privacy policy if analytics, texting or selling is added.
