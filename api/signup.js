@@ -11,7 +11,7 @@ const resend = (path, body) =>
     body: body && JSON.stringify(body),
   });
 
-const welcome = `You're on the list.
+const welcome = `Be the first to know when we drop. You're on the list.
 
 ReelDlz is coming soon. Born in South Florida. Built by young anglers.
 
@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
       }
     };
     const [emailed] = await Promise.all([
-      send({ to: email, subject: "You're on the ReelDlz list", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
+      send({ to: email, subject: "You're on the list: be the first to know when we drop", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
       OWNER_EMAIL && send({ to: OWNER_EMAIL, subject: "New ReelDlz signup", text: `Email: ${email}\nPhone: ${phone || "not given"}` }),
     ]);
     return res.status(200).json({ ok: true, emailed });

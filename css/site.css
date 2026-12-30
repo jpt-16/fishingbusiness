@@ -12,7 +12,9 @@ p { margin: 0 0 1.25rem; }
 h1, h2 { text-transform: uppercase; }
 h2 { font: 800 clamp(2.5rem, 5vw, 4rem)/1 "Saira XC", "Arial Narrow", sans-serif; margin: 0 0 1.75rem; }
 .soon { font: 800 clamp(1.7rem, 3vw, 2.4rem)/1.1 "Saira XC", "Arial Narrow", sans-serif; }
-.first { font-weight: 600; margin-bottom: .25rem; }
+.first { font: 800 clamp(2rem, 3.6vw, 2.75rem)/1.05 "Saira XC", "Arial Narrow", sans-serif; text-transform: uppercase; color: #a5d441; text-wrap: balance; margin: 1.75rem 0 .5rem; }
+.first strong { font-weight: inherit; }
+.perks { margin-bottom: .75rem; }
 .band { padding: clamp(3rem, 7vw, 5.5rem) 1.25rem; text-align: center; }
 .light { background: #fff; color: #1f2165; }
 .mist { background: #eef1f5; color: #1f2165; }
