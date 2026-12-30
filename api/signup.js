@@ -15,7 +15,7 @@ const welcome = `You're on the list.
 
 ReelDlz is coming soon. Born in South Florida. Built by young anglers.
 
-We'll email you when we drop affordable fishing gear and coastal apparel.
+We'll email you when we drop affordable fishing gear and coastal apparel. We ship within the USA only.
 
 Fish different,
 ReelDlz
