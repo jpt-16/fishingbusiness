@@ -54,3 +54,5 @@ a { color: inherit; text-underline-offset: .2em; }
 .foot { background: #12133d; border-top: 1px solid #3a3d7a; padding: 2rem 1.25rem; text-align: center; }
 .foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin-bottom: .75rem; }
 .foot p { margin: 0; color: #c7c9e6; font-size: .9rem; }
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2.5rem; max-width: none; padding-inline: max(1.25rem, calc(50% - 36rem)); }
+.about p { max-width: 30rem; margin: 0 auto; font-size: 1.2rem; }
