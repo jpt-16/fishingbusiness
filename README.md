@@ -14,7 +14,7 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
 The drop announcement is sent as a Broadcast from the Resend dashboard. Resend does not send texts.
 
-The four hats in `index.html` are listed by name until there are photos.
+The four hat photos are `assets/img/hat-*.webp`.
 
 The earlier version with product pages is in the git history.
 

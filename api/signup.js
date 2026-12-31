@@ -39,12 +39,12 @@ module.exports = async (req, res) => {
     // Someone already on the list gets no second email, so the form can't be used to flood an inbox.
     const existing = await resend(`/contacts/${encodeURIComponent(email)}`);
     if (existing.ok) return res.status(200).json({ ok: true, already: true });
-    if (existing.status !== 404) throw new Error(`lookup ${existing.status}`);
+    if (existing.status !== 404) throw new Error(`lookup ${existing.status} ${await existing.text()}`);
 
     let saved = await resend("/contacts", phone ? { email, properties: { phone } } : { email });
     // Fails if the "phone" property hasn't been created in Resend; the address still gets saved.
     if (!saved.ok && phone) saved = await resend("/contacts", { email });
-    if (!saved.ok) throw new Error(`save ${saved.status}`);
+    if (!saved.ok) throw new Error(`save ${saved.status} ${await saved.text()}`);
 
     const send = async (message) => {
       try {

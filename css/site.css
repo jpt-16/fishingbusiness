@@ -22,7 +22,8 @@ h2 { font: 800 clamp(2.5rem, 5vw, 4rem)/1 "Saira XC", "Arial Narrow", sans-serif
 .story p { max-width: 36rem; margin: 0 auto; font-size: 1.2rem; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 72rem; margin: 0 auto; padding: 0; list-style: none; }
 .tiles img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .9rem; }
-.names li { font: 800 1.75rem/1.15 "Saira XC", "Arial Narrow", sans-serif; padding: 1.25rem .5rem; border-block: 2px solid #1f2165; }
+figure { margin: 0; }
+figcaption { font: 800 1.5rem/1.15 "Saira XC", "Arial Narrow", sans-serif; margin-top: .7rem; }
 form { display: grid; gap: .4rem; text-align: left; }
 label { font-weight: 600; margin-top: .4rem; }
 input { font: inherit; width: 100%; min-height: 50px; padding: .6rem 1.2rem; border: 2px solid transparent; border-radius: 999px; background: #fff; color: #12133d; }
