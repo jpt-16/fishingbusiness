@@ -11,16 +11,13 @@ const resend = (path, body) =>
     body: body && JSON.stringify(body),
   });
 
-const welcome = `Be the first to know when we drop. You're on the list.
+const welcome = `Hey, it's Max. Be the first to know when we drop. You're on the list.
 
-ReelDlz is coming soon. Born in South Florida. Built by young anglers.
+I'll email you when ReelDlz launches. We ship within the USA only.
 
-We'll email you when we drop affordable fishing gear and coastal apparel. We ship within the USA only.
+Got a question, or want off the list? Just reply to this email.
 
-Fish different,
-ReelDlz
-
-Didn't sign up, or want off the list? Just reply to this email.`;
+Max`;
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
@@ -57,7 +54,7 @@ module.exports = async (req, res) => {
       }
     };
     const [emailed] = await Promise.all([
-      send({ to: email, subject: "You're on the list: be the first to know when we drop", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
+      send({ to: email, subject: "You're on the list", text: welcome, ...(OWNER_EMAIL && { reply_to: OWNER_EMAIL }) }),
       OWNER_EMAIL && send({ to: OWNER_EMAIL, subject: "New ReelDlz signup", text: `Email: ${email}\nPhone: ${phone || "not given"}` }),
     ]);
     return res.status(200).json({ ok: true, emailed });
